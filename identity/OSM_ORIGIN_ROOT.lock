@@ -1,0 +1,7 @@
+{
+  "schema": "osm.origin.lock.v1",
+  "anchor_hash": "047d87eb964ea71c937c77882c39355a37460c8431465d784e86d46d03a11780",
+  "founder_id": "founder-osman-raafat-v1",
+  "purpose": "tamper-evident runtime gate; not a substitute for external founder signature",
+  "created_from": "identity/OSM_ORIGIN_ROOT.json"
+}
