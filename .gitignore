@@ -1,0 +1,27 @@
+# Runtime and local state
+__pycache__/
+*.py[cod]
+*.sqlite3
+*.sqlite3-*
+*.db
+
+# Backups and generated runtime archives
+backups/*.tar.gz
+backups/*.manifest.json
+
+# Founder secrets and private keys — never commit
+*.key
+*.pem
+*.p12
+*.seed
+identity/private/
+identity/secrets/
+
+# Local founder channel contents
+ops/founder_inbox/*
+ops/founder_outbox/*
+
+# OS/editor files
+.DS_Store
+.vscode/
+.idea/

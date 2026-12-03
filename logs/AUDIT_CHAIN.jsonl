@@ -1,0 +1,1 @@
+{"action": "genesis_initialize", "actor": "osm-bootstrap", "entry_hash": "8e237412d3ce4d476b1554a8e66af0a6f74ee7e0ddf11c400d2c11b47b75f2b2", "previous_hash": "GENESIS", "result": "accepted_with_external_attestation_pending", "sequence": 1, "timestamp": "2026-12-03T14:29:58.009842+00:00"}

@@ -1,0 +1,11 @@
+{
+  "event": "OSM_GENESIS",
+  "timestamp": "2026-12-03T14:29:57.985510+00:00",
+  "entity_id": "osm-root-01",
+  "entity_name": "OSM",
+  "founder": "Osman Raafat",
+  "role": "founder_creator_permanent_root_owner",
+  "source": "OSM Genesis Command + OSM_Founder_Root_Security_Specification.md",
+  "result": "root_initialized; founder_attestation_pending",
+  "anchor_hash": "047d87eb964ea71c937c77882c39355a37460c8431465d784e86d46d03a11780"
+}

@@ -1,0 +1,19 @@
+[Unit]
+Description=OSM Integrity and State Runtime
+After=local-fs.target
+
+[Service]
+Type=oneshot
+User=osm
+Group=osm
+WorkingDirectory=/opt/osm-core
+ExecStart=/usr/bin/python3 /opt/osm-core/core/verify.py
+RemainAfterExit=yes
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/osm-core/memory /opt/osm-core/logs /opt/osm-core/backups /opt/osm-core/ops
+
+[Install]
+WantedBy=multi-user.target
