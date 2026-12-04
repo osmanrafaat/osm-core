@@ -1,0 +1,11 @@
+[Unit]
+Description=Periodic OSM root integrity verification
+
+[Timer]
+OnBootSec=10min
+OnUnitActiveSec=24h
+Persistent=true
+Unit=osm-runtime.service
+
+[Install]
+WantedBy=timers.target

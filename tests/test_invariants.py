@@ -10,22 +10,32 @@ ROOT = Path(__file__).resolve().parents[1]
 ANCHOR = ROOT / "identity" / "OSM_ORIGIN_ROOT.json"
 VERIFY = ROOT / "core" / "verify.py"
 DB = ROOT / "memory" / "osm_state.sqlite3"
+LOCK = ROOT / "identity" / "OSM_ORIGIN_ROOT.lock"
+AUDIT = ROOT / "logs" / "AUDIT_CHAIN.jsonl"
+BOOTSTRAP = ROOT / "core" / "bootstrap.py"
 
 
 def run_verify() -> bool:
     return subprocess.run(["python3", str(VERIFY)], capture_output=True, text=True).returncode == 0
 
 
+def run_bootstrap() -> bool:
+    return subprocess.run(["python3", str(BOOTSTRAP)], capture_output=True, text=True).returncode == 0
+
+
 def main() -> None:
     original = ANCHOR.read_text(encoding="utf-8")
     original_db = DB.read_bytes()
+    original_lock = LOCK.read_bytes()
+    original_audit = AUDIT.read_bytes()
     passed = []
     try:
         data = json.loads(original)
         data["founder"]["founder_id"] = "attacker"
         ANCHOR.write_text(json.dumps(data), encoding="utf-8")
         assert not run_verify(), "founder tampering was accepted"
-        passed.append("founder tampering rejected")
+        assert not run_bootstrap(), "bootstrap accepted founder tampering"
+        passed.append("founder tampering rejected by verify and bootstrap")
     finally:
         ANCHOR.write_text(original, encoding="utf-8")
 
@@ -37,6 +47,23 @@ def main() -> None:
         passed.append("ownership transfer policy tampering rejected")
     finally:
         ANCHOR.write_text(original, encoding="utf-8")
+
+    try:
+        LOCK.write_text(json.dumps({"anchor_hash": "attacker", "founder_id": "founder-osman-raafat-v1"}), encoding="utf-8")
+        assert not run_verify(), "root lock tampering was accepted"
+        passed.append("root lock tampering rejected")
+    finally:
+        LOCK.write_bytes(original_lock)
+
+    try:
+        lines = original_audit.decode().splitlines()
+        record = json.loads(lines[-1]); record["result"] = "tampered"
+        lines[-1] = json.dumps(record, ensure_ascii=False)
+        AUDIT.write_text("\n".join(lines) + "\n", encoding="utf-8")
+        assert not run_verify(), "audit tampering was accepted"
+        passed.append("audit chain tampering rejected")
+    finally:
+        AUDIT.write_bytes(original_audit)
 
     try:
         db = sqlite3.connect(DB)
