@@ -1,0 +1,128 @@
+{
+  "schema": "osm.capability.registry.v1",
+  "updated_at": "2026-12-04T22:02:40.500709+00:00",
+  "capabilities": [
+    {
+      "id": "root-integrity-verification",
+      "name": "Root integrity verification",
+      "description": "Verify Founder Root, lock, database metadata, and audit chain.",
+      "status": "PROVEN",
+      "files": [
+        "core/root_anchor.py",
+        "core/verify.py",
+        "tests/test_invariants.py"
+      ],
+      "required_tools": [
+        "python3"
+      ],
+      "required_permissions": [
+        "read_local_state"
+      ],
+      "last_test": "python3 core/verify.py; python3 tests/test_invariants.py",
+      "test_result": "passed",
+      "evidence": "Existing invariant test output and commit 5172068",
+      "constraints": "Does not provide external key attestation."
+    },
+    {
+      "id": "capability-registry",
+      "name": "Capability registry",
+      "description": "Track capability lifecycle and evidence without overstating maturity.",
+      "status": "PROVEN",
+      "files": [
+        "runtime/capabilities.json",
+        "runtime/capability_registry.py"
+      ],
+      "required_tools": [
+        "python3"
+      ],
+      "required_permissions": [
+        "read_write_runtime_state"
+      ],
+      "last_test": "2026-12-04T22:02:40.499172+00:00",
+      "test_result": "passed",
+      "evidence": "phase1 acceptance: core/verify.py, tests/test_phase1_runtime.py, local HTTP API POST /api/tasks",
+      "constraints": "Not PROVEN until phase-1 acceptance test passes."
+    },
+    {
+      "id": "resumable-local-runtime",
+      "name": "Resumable local runtime",
+      "description": "Persist tasks and execution events so interrupted work can resume.",
+      "status": "PROVEN",
+      "files": [
+        "runtime/runtime_store.py",
+        "runtime/runtime.py"
+      ],
+      "required_tools": [
+        "python3",
+        "sqlite3"
+      ],
+      "required_permissions": [
+        "read_write_runtime_state"
+      ],
+      "last_test": "2026-12-04T22:02:40.499743+00:00",
+      "test_result": "passed",
+      "evidence": "phase1 acceptance: core/verify.py, tests/test_phase1_runtime.py, local HTTP API POST /api/tasks",
+      "constraints": "Local runtime only; no 24/7 hosting claim."
+    },
+    {
+      "id": "execution-engine",
+      "name": "Inspectable execution engine",
+      "description": "Record perceive-to-improve stages and execute only registered tools.",
+      "status": "PROVEN",
+      "files": [
+        "runtime/execution_engine.py"
+      ],
+      "required_tools": [
+        "python3"
+      ],
+      "required_permissions": [
+        "registered_tool_execution"
+      ],
+      "last_test": "2026-12-04T22:02:40.500059+00:00",
+      "test_result": "passed",
+      "evidence": "phase1 acceptance: core/verify.py, tests/test_phase1_runtime.py, local HTTP API POST /api/tasks",
+      "constraints": "No raw shell execution and no sensitive external actions."
+    },
+    {
+      "id": "sandbox-self-modification-foundation",
+      "name": "Sandbox self-modification foundation",
+      "description": "Inspect a source tree and prepare a patch in an isolated copy for tests.",
+      "status": "PROVEN",
+      "files": [
+        "runtime/self_modification.py"
+      ],
+      "required_tools": [
+        "python3",
+        "git"
+      ],
+      "required_permissions": [
+        "isolated_workspace_only"
+      ],
+      "last_test": "2026-12-04T22:02:40.500398+00:00",
+      "test_result": "passed",
+      "evidence": "phase1 acceptance: core/verify.py, tests/test_phase1_runtime.py, local HTTP API POST /api/tasks",
+      "constraints": "Never edits stable working tree or Founder Root automatically."
+    },
+    {
+      "id": "local-status-dashboard",
+      "name": "Local OSM status dashboard",
+      "description": "Display actual runtime, capability, task, and root-verification state.",
+      "status": "TESTED",
+      "files": [
+        "runtime/http_server.py",
+        "ui/index.html"
+      ],
+      "required_tools": [
+        "python3",
+        "browser"
+      ],
+      "required_permissions": [
+        "local_read_only_dashboard"
+      ],
+      "last_test": "2026-12-04T22:02:40.500703+00:00",
+      "test_result": "passed",
+      "evidence": "phase1 acceptance: core/verify.py, tests/test_phase1_runtime.py, local HTTP API POST /api/tasks",
+      "constraints": "Local-only interface until an authenticated deployment exists."
+    }
+  ]
+}

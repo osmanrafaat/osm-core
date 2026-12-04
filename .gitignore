@@ -25,3 +25,9 @@ ops/founder_outbox/*
 .DS_Store
 .vscode/
 .idea/
+
+runtime/*.sqlite3
+runtime/*.sqlite3-*
+runtime/__pycache__/
+sandbox_workspace/*
+
